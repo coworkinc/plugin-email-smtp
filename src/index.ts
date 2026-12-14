@@ -18,7 +18,7 @@ export default definePlugin({
 				run: (ctx) => {
 					const missing = REQUIRED.filter((name) => !ctx.env?.[name]?.trim());
 					return missing.length
-						? { status: "warning", message: `Not set: ${missing.join(", ")}`, fix: "Set them on the server, then choose SMTP on a domain's page." }
+						? { status: "missing", message: `Not set: ${missing.join(", ")}`, fix: "Set them on the server, then choose SMTP on a domain's page." }
 						: { status: "ok", message: "Settings are present" };
 				},
 			},
