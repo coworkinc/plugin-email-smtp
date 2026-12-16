@@ -16,6 +16,8 @@ function readConfig(host: MailHost): SmtpConfig {
 
 export default defineMailConnector<SmtpConfig>({
 	provider: "smtp",
+	/** Send as: the configured server accepts any address its login may send from */
+	sendAs: { methods: ["code"] },
 	/** Its entry in the system mail senders register: system mail is sent from this address when its domain sends through this provider. */
 	systemMail: { variable: "SMTP_SYSTEM_EMAIL_FROM" },
 	name: "SMTP",
@@ -41,6 +43,15 @@ export default defineMailConnector<SmtpConfig>({
 	queries: {
 		/** Whether the server settings are present, for the Domains page. */
 		configured: async (host) => !!host.env.SMTP_HOST?.trim(),
+		/** Tries one user's own SMTP login (send as); nothing is sent. */
+		checkLogin: async (host, login: { hostname: string; port: number; security: "tls" | "starttls"; username: string; password: string }) => {
+			try {
+				await checkSmtp({ ...login, clientName: "mailflare.local", connect: (options) => host.connect(options) });
+				return { ok: true as const };
+			} catch (error) {
+				return { ok: false as const, error: error instanceof Error ? error.message : "Could not reach the SMTP server" };
+			}
+		},
 		check: async (host) => {
 			try {
 				await checkSmtp(readConfig(host));
