@@ -38,10 +38,10 @@ function server({ ehlo = ["STARTTLS", "AUTH PLAIN LOGIN"], rcpt = "250 ok", auth
 }
 const config = (fake, extra = {}) => ({ hostname: "smtp.test", port: 587, security: "starttls", username: "u", password: "secret", clientName: "x.com", connect: async () => fake.socket, ...extra });
 
-test("plugin lists the SMTP settings and warns about missing ones", () => {
+test("plugin lists the SMTP settings and reports missing ones", () => {
 	assert.equal(plugin.id, "email-smtp");
 	const check = plugin.registers["setup.checks"][0];
-	assert.equal(check.run({ env: {} }).status, "warning");
+	assert.equal(check.run({ env: {} }).status, "missing");
 	assert.match(check.run({ env: { SMTP_HOST: "h" } }).message, /SMTP_USER, SMTP_PASSWORD/);
 	assert.equal(check.run({ env: { SMTP_HOST: "h", SMTP_USER: "u", SMTP_PASSWORD: "p" } }).status, "ok");
 });
