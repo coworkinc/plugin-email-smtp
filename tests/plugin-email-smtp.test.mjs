@@ -3,10 +3,10 @@ import test from "node:test";
 import { bundle, fakeSocket } from "../../../tests/helpers/plugin-bundle.mjs";
 
 const { connector, plugin, buildMime, encodeAddress, encodeHeaderText, envelopeAddress, sendSmtp, checkSmtp } = await bundle("email-smtp", `
-	export { default as connector } from "./packages/plugin-email-smtp/src/mail.ts";
-	export { default as plugin } from "./packages/plugin-email-smtp/src/index.ts";
-	export { buildMime, encodeAddress, encodeHeaderText, envelopeAddress } from "./packages/plugin-email-smtp/src/mime.ts";
-	export { sendSmtp, checkSmtp } from "./packages/plugin-email-smtp/src/client.ts";
+	export { default as connector } from "./extensions/plugin-email-smtp/src/mail.ts";
+	export { default as plugin } from "./extensions/plugin-email-smtp/src/index.ts";
+	export { buildMime, encodeAddress, encodeHeaderText, envelopeAddress } from "./extensions/plugin-email-smtp/src/mime.ts";
+	export { sendSmtp, checkSmtp } from "./extensions/plugin-email-smtp/src/client.ts";
 `);
 
 /** A scripted SMTP server. `ehlo` is the capability list it offers. */

@@ -4,7 +4,7 @@ const REQUIRED = ["SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD"];
 
 export default definePlugin({
 	id: "email-smtp",
-	version: "1.0.0",
+	version: "1.0.1",
 	mailflare: ">=0.1.0",
 	name: "SMTP",
 	capabilities: ["env"],
